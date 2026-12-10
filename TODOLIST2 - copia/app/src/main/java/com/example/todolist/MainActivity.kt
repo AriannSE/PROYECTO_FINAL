@@ -4,11 +4,7 @@ private fun crearTarea(
     fecha: String
 ) {
     if (titulo.isBlank()) {
-        Toast.makeText(
-            this,
-            "Debes ingresar un título",
-            Toast.LENGTH_SHORT
-        ).show()
+        Toast.makeText(this, "Ingresa un título", Toast.LENGTH_SHORT).show()
         return
     }
 
