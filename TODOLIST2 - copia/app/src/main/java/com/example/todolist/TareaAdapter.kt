@@ -1,10 +1,16 @@
-fun editarTarea(tarea: Tarea, nuevoTitulo: String, nuevaDescripcion: String) {
-    if (nuevoTitulo.isBlank()) return
+private fun confirmarEliminacion(tarea: Tarea) {
+    AlertDialog.Builder(context)
+        .setTitle("Eliminar tarea")
+        .setMessage("¿Deseas eliminar ${tarea.titulo}?")
+        .setPositiveButton("Eliminar") { _, _ ->
+            onEliminarClick(tarea)
 
-    val tareaActualizada = tarea.copy(
-        titulo = nuevoTitulo,
-        descripcion = nuevaDescripcion
-    )
-
-    onEditarClick(tareaActualizada)
+            Toast.makeText(
+                context,
+                "Tarea eliminada",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+        .setNegativeButton("Cancelar", null)
+        .show()
 }
